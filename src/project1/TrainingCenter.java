@@ -6,7 +6,9 @@ public class TrainingCenter implements Matchable {
     private String field;
     private String[] relatedCourses;
     private int seats;
-
+    private int centerId;
+    
+    
     public TrainingCenter(String name, String city, String field, String[] relatedCourses, int seats) {
         this.name = name;
         this.city = city;
@@ -68,5 +70,11 @@ public class TrainingCenter implements Matchable {
 
     public int getSeats() {
         return seats;
+    }
+    public int getCenterId() {
+    	return centerId;
+    }
+    public void setCenterId (int centerId) {
+    	this.centerId = centerId;
     }
 }

@@ -341,8 +341,14 @@ public class InternshipSystem {
 				},
 				2
 		));
-				
+	centers.get(0).setCenterId(101);	
+	centers.get(1).setCenterId(102);		
+	centers.get(2).setCenterId(103);		
+	centers.get(3).setCenterId(104);		
+	centers.get(4).setCenterId(105);	
+	
 	}
+
 	public static TrainingCenter getBestMatch(Student student) {
 		TrainingCenter bestCenter = null;
 		int bestScore = -1;
@@ -543,6 +549,16 @@ public class InternshipSystem {
 		System.out.println("Total Students: " + students.size());
 		System.out.println("Assigned Students: " + assigned);
 		System.out.println("Not Assigned Students: " + notAssigned);
+	}
+	public TrainingCenter findCenter(int centerId) {
+		for (TrainingCenter center : centers ) {
+			if (center.getCenterId()== centerId) {
+				return center;
+				
+			}
+		}
+		return null;
+		
 	}
 }
 
