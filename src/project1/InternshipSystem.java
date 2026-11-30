@@ -6,13 +6,36 @@ public class InternshipSystem {
 	static Scanner input = new Scanner (System.in);
 	static ArrayList<Student>students = new ArrayList<>();
 	static ArrayList<TrainingCenter> centers = new ArrayList<>();
+	static centerEligibility eligibilityCheck = (kkuId, centerId) -> {
+		Student student = findStudent(kkuId);
+		if (student == null) {
+			return "Student not found.";
+		}
+
+		TrainingCenter center = findCenter(centerId);
+		if (center == null) {
+			return "Training center not found.";
+		}
+
+		int score = center.calculateScore(student);
+		if (score < 60) {
+			return "Not eligible: matching score is " + score + "%.";
+		}
+
+		if (!center.hasSeats()) {
+			return "Not eligible: no available seats.";
+		}
+
+		return "Eligible";
+	};
+
 
 	public static void main(String[] args) {
 		int choice = 0 ;
 		initializeCenters();
 		
 		do {
-			System.out.println("\n=====BSC Internship Matching System ====");
+			System.out.println("\n===== BSC Internship Matching System ====");
 			System.out.println("1- Add New Student ");
 			System.out.println("2- Register Courses ");
 			System.out.println("3- Register Graduation Project ");
@@ -20,7 +43,9 @@ public class InternshipSystem {
 			System.out.println("5- Assing Internship ");
 			System.out.println("6- Search Student  ");
 			System.out.println("7- Display All Students  ");
-			System.out.println("8- Exit ");
+			System.out.println("8- Admin Eligibility Check ");
+			System.out.println("9- Eligible Students per Center ");
+			System.out.println("10- Exit ");
 			
 			System.out.println("Enter Your Choice ");
 			
@@ -58,20 +83,38 @@ public class InternshipSystem {
 				displayAllStudents();
 				break;
 			case 8:
+				System.out.print("Enter KKU ID: ");
+				String id = input.nextLine().trim();
+
+				System.out.print("Enter Training Center ID: ");
+				int centerId;
+				try {
+					centerId = Integer.parseInt(input.nextLine().trim());
+				} catch (NumberFormatException e) {
+					System.out.println("Invalid Center ID. Please enter a valid number.");
+					break;
+				}
+
+				System.out.println(eligibilityCheck.adminCheck(id, centerId));
+				break;
+			
+			case 9:
+				System.out.println("Option 9 (Eligible Students per Center) - to be completed by member 3.");
+				break;
+			case 10:
 				System.out.println("Thank you for using the BSC internship Matching System. ");
 				System.out.println("Goodbye! ");
 				break;
 				
 			default:
-				System.out.println("Invalid Choice.Please Enter a Number between 1 and 8");
+				System.out.println("Invalid Choice.Please Enter a Number between 1 and 10");
 			}
 			
-			
-		}while (choice != 8);
+		} while (choice != 10);
 		
 		input.close();
-
-	}
+	}	
+			
 // Option 1:
 	
 	public static void addNewStudent() {
@@ -550,17 +593,16 @@ public class InternshipSystem {
 		System.out.println("Assigned Students: " + assigned);
 		System.out.println("Not Assigned Students: " + notAssigned);
 	}
-	public TrainingCenter findCenter(int centerId) {
-		for (TrainingCenter center : centers ) {
-			if (center.getCenterId()== centerId) {
+	public static TrainingCenter findCenter(int centerId) {
+		for (TrainingCenter center : centers) {
+			if (center.getCenterId() == centerId) {
 				return center;
-				
 			}
 		}
 		return null;
-		
 	}
 }
+
 
 
 
