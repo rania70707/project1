@@ -56,7 +56,7 @@ public class InternshipSystem {
 			try {
 				choice = Integer.parseInt(menuInput);
 			}catch (NumberFormatException e) {
-				System.out.println("Invalid Choise. Please Enter a Number between 1 and 8");
+				System.out.println("Invalid Choice. Please Enter a Number between 1 and 10");
 				continue;
 			}
 			
@@ -99,8 +99,9 @@ public class InternshipSystem {
 				break;
 			
 			case 9:
-				System.out.println("Option 9 (Eligible Students per Center) - to be completed by member 3.");
+				displayEligibleStudents();
 				break;
+				
 			case 10:
 				System.out.println("Thank you for using the BSC internship Matching System. ");
 				System.out.println("Goodbye! ");
@@ -600,6 +601,48 @@ public class InternshipSystem {
 			}
 		}
 		return null;
+	}
+	//Option 9:
+	public static void displayEligibleStudents() {
+		System.out.println("\n=====Eligible Students per Center=====");
+		System.out.println("Enter Training Center ID: ");
+		
+		int centerId;
+		try {
+			centerId = Integer.parseInt(input.nextLine().trim());
+		} catch (NumberFormatException e) {
+			System.out.println("Invalid Center ID. Please enter a valid number.");
+			return;
+		}
+		
+		TrainingCenter center = findCenter(centerId);
+		if (center == null) {
+			System.out.println("Training center not found.");
+			return;
+		}
+		
+		ArrayList<Student> eligibleStudents = new ArrayList<>();
+		for (Student student : students) {
+			String result = eligibilityCheck.adminCheck(student.getKkuld(), centerId);
+			
+			if (result.equals("Eligible")) {
+				eligibleStudents.add(student);
+			}
+		}
+		
+		eligibleStudents.sort((s1, s2) ->
+		Integer.compare(center.calculateScore(s2), center.calculateScore(s1)));
+	if (eligibleStudents.isEmpty()) {
+		System.out.println("No eligible students for " + center.getName());
+		return;
+	}
+	System.out.println("\nEligible Students for " + center.getName());
+	System.out.printf("%-15s %-25s %-10s%n", "KKU ID", "Name", "Score");
+	System.out.println("---------------------------------------------------");
+	
+	for (Student student : eligibleStudents) {
+		System.out.printf("%-15s %-25s %d%%%n", student.getKkuld(), student.getName(), center.calculateScore(student));
+	    }
 	}
 }
 
